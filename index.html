@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Glow Beer Pong Bracket</title>
+  <meta name="theme-color" content="#081a4d" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <img src="icon-192.png" alt="Glow" />
+        <div>
+          <div>Glow Beer Pong</div>
+          <div class="badge" id="tournamentBadge">Sin torneo</div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn secondary" id="btnExport" title="Exportar torneo a un archivo">Exportar</button>
+        <button class="btn secondary" id="btnImport" title="Importar un torneo desde archivo">Importar</button>
+        <input type="file" id="importFile" accept="application/json" hidden />
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="setup">Setup</button>
+      <button class="tab" data-tab="bracket">Bracket</button>
+      <button class="tab" data-tab="matches">Partidos</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SETUP -->
+    <section id="tab-setup" class="tabpane">
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>Torneo</h2>
+          <div class="row">
+            <div class="field">
+              <label>Nombre del torneo</label>
+              <input id="tournamentName" placeholder="Glow Beerpong @ Casa de Juan" />
+            </div>
+            <div class="field">
+              <label>Número de mesas</label>
+              <input id="tableCount" type="number" min="1" step="1" value="2" />
+              <small class="hint">Se crean como Mesa 1, Mesa 2, …</small>
+            </div>
+          </div>
+          <div class="hr"></div>
+          <div class="row">
+            <button class="btn ok" id="btnSaveTournament">Guardar</button>
+            <button class="btn danger" id="btnResetAll" title="Borra todo el torneo del teléfono">Reset total</button>
+          </div>
+          <div class="footer-note">
+            Tip iPhone: para “instalar” la app, abre el link en Safari → <kbd>Compartir</kbd> → <kbd>Agregar a pantalla de inicio</kbd>.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Inscripción de parejas</h2>
+          <div class="row">
+            <div class="field">
+              <label>Nombre del equipo (opcional)</label>
+              <input id="teamName" placeholder="Los Inmortales" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Integrante A</label>
+              <input id="playerA" placeholder="Nombre A" />
+            </div>
+            <div class="field">
+              <label>Integrante B</label>
+              <input id="playerB" placeholder="Nombre B" />
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn" id="btnAddTeam">Agregar pareja</button>
+            <button class="btn secondary" id="btnSeedRandom" title="Mezcla el orden de inscripción (solo antes de generar)">Mezclar orden</button>
+          </div>
+          <div class="hr"></div>
+          <div class="row" style="justify-content:space-between">
+            <div class="pill" id="teamCountPill">0 parejas</div>
+            <button class="btn ok" id="btnGenerate" disabled>Generar bracket</button>
+          </div>
+          <div class="footer-note">
+            El bracket es eliminación directa. Si no es potencia de 2, se agregan <b>byes</b> (pases de ronda) automáticamente.
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2>Parejas inscritas</h2>
+        <div class="list" id="teamList"></div>
+      </div>
+    </section>
+
+    <!-- BRACKET -->
+    <section id="tab-bracket" class="tabpane" hidden>
+      <div class="card">
+        <h2>Bracket</h2>
+        <div class="row" style="justify-content:space-between">
+          <div class="pill" id="bracketPill">Sin bracket</div>
+          <div class="row">
+            <button class="btn secondary" id="btnReassignTables" title="Re-asigna mesas para los próximos partidos pendientes">Re-asignar mesas</button>
+            <button class="btn danger" id="btnClearResults" title="Borra ganadores, mantiene el bracket">Borrar resultados</button>
+          </div>
+        </div>
+        <div class="hr"></div>
+        <div class="columns" id="bracketColumns"></div>
+        <div class="footer-note">
+          Marca ganador en cada partido. La app avanza automáticamente a la siguiente ronda.
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCHES -->
+    <section id="tab-matches" class="tabpane" hidden>
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>Partidos pendientes</h2>
+          <div class="list" id="pendingList"></div>
+        </div>
+        <div class="card">
+          <h2>Partidos finalizados</h2>
+          <div class="list" id="doneList"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
